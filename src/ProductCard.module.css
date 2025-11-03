@@ -1,0 +1,10 @@
+.cardContainer{
+    width: 200px;
+    border: 1px solid;
+
+}
+
+.cardContainer img{
+    width: 100%;
+    display: flex;
+}
