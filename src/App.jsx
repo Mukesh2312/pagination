@@ -4,6 +4,7 @@ import axios from "axios";
 import "./App.css";
 
 import ProductCard from "./ProductCard";
+import Pagination from "./Pagination";
 
 const PAGE_SIZE = 10;
 function App() {
@@ -16,7 +17,7 @@ function App() {
 
   const getData = async () => {
     try {
-      const res = await axios("https://dummyjson.com/products?limit=300");
+      const res = await axios("https://dummyjson.com/products?limit=400 ");
       const data = await res.data.products;
       // console.log(data);
       setData(data);
@@ -28,6 +29,19 @@ function App() {
   // console.log(data);
   const totalProducts = data.length;
   const noOfPages = Math.ceil(totalProducts / PAGE_SIZE);
+  const start = currentPage * PAGE_SIZE;
+  const end = start + PAGE_SIZE;
+
+  const handleClick = (n) => {
+    setCurrentPage(n);
+  };
+
+  const handleNext = () => {
+    setCurrentPage((next) => next + 1);
+  };
+  const handlePrev = () => {
+    setCurrentPage((prev) => prev - 1);
+  };
 
   return (
     <>
@@ -44,10 +58,10 @@ function App() {
         }}
       >
         {data
-          ? data.slice(0, 10).map((item) => {
+          ? data.slice(start, end).map((item) => {
               return (
                 <ProductCard
-                  key={item._id}
+                  key={item.id}
                   imgUrl={item.thumbnail}
                   title={item.title}
                 />
@@ -55,23 +69,14 @@ function App() {
             })
           : "loading...⬇️"}
       </div>
-      <div style={{ textAlign: "center" }}>
-        {[...Array(noOfPages).keys()].map((n) => {
-          return (
-            <span
-              style={{
-                border: "1px solid",
-                padding: "2px 6px",
-                margin: "2px",
-                cursor: "pointer",
-              }}
-              key={n}
-            >
-              {n}
-            </span>
-          );
-        })}
-      </div>
+
+      <Pagination
+        handleClick={handleClick}
+        handleNext={handleNext}
+        handlePrev={handlePrev}
+        noOfPages={noOfPages}
+        currentPage={currentPage}
+      />
     </>
   );
 }
